@@ -1,211 +1,194 @@
-# CloneCloud: End-to-End DevSecOps CI/CD Platform Using Kubernetes and Observability
+# 🚀 CloneCloud – End-to-End DevSecOps CI/CD Platform
 
-CloneCloud is a modern, cloud-native DevSecOps automation platform built to orchestrate, deploy, secure, and monitor containerized microservices in real-time. This project maps out continuous integration, security scanning, container packaging, Helm-driven Kubernetes deployments, and automated telemetry scraping using Prometheus and Grafana.
+<p align="center">
+  <img src="https://img.shields.io/badge/DevSecOps-Automation-blue?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Jenkins-CI/CD-red?style=for-the-badge&logo=jenkins">
+  <img src="https://img.shields.io/badge/Docker-Containers-blue?style=for-the-badge&logo=docker">
+  <img src="https://img.shields.io/badge/Kubernetes-Orchestration-326CE5?style=for-the-badge&logo=kubernetes">
+  <img src="https://img.shields.io/badge/Prometheus-Monitoring-orange?style=for-the-badge&logo=prometheus">
+  <img src="https://img.shields.io/badge/Grafana-Dashboard-F46800?style=for-the-badge&logo=grafana">
+</p>
+
+<p align="center">
+  <img width="900" src="images/clonecloud-banner.png">
+</p>
 
 ---
 
-## 1. System Architecture & Flow
+## 🌟 Overview
 
-The system flows continuously from a developer pushing code to active Kubernetes workloads monitored by observability scrapers:
+CloneCloud is a cloud-native DevSecOps platform that automates software delivery, security validation, Kubernetes deployment, monitoring, and self-healing infrastructure for the PowerHub Fitness & Nutrition Application.
+
+---
+
+## 🏗️ Architecture
 
 ```text
-Developer ──> GitHub Repo ──> Jenkins Pipeline ──> Docker Build ──> Container Registry
-                                                                          │
-                                                                          ▼
-Prometheus Telemetry <── Grafana Dashboards <── Kubernetes Pods <── Helm Deploy
+Developer
+    │
+    ▼
+GitHub Repository
+    │
+    ▼
+Jenkins Pipeline
+    │
+    ├── npm audit
+    ├── Trivy Scan
+    │
+    ▼
+Docker Build
+    │
+    ▼
+Helm Deployment
+    │
+    ▼
+Kubernetes Cluster
+    │
+ ┌──┴─────┐
+ ▼        ▼
+Frontend Backend
+ │         │
+ └──┬──────┘
+    ▼
+Prometheus
+    ▼
+Grafana
 ```
 
 ---
 
-## 2. Directory Structure
+## ⚙️ Tech Stack
 
-```text
-.
-├── backend/                  # Node.js & Express API backend
-│   ├── src/
-│   │   └── server.js         # REST endpoints & Prometheus metrics exporter
-│   ├── Dockerfile            # Multi-stage Node runtime image
-│   └── package.json          # Node dependencies (Express, prom-client, mongoose)
-│
-├── frontend/                 # Vite & React.js UI application
-│   ├── src/
-│   │   ├── App.jsx           # Task Board, Pipeline visualizer & K8s pod simulator
-│   │   ├── index.css         # Premium Glassmorphic neon dark style stylesheet
-│   │   └── main.jsx
-│   ├── Dockerfile            # Multi-stage static assets Nginx image
-│   ├── nginx.conf            # Custom Nginx routes proxy configuration
-│   ├── vite.config.js
-│   └── package.json
-│
-├── helm/                     # Kubernetes Orchestration packages
-│   └── clonecloud/
-│       ├── Chart.yaml        # Helm chart definition
-│       ├── values.yaml       # Default deployment parameters (ports, memory, limits)
-│       └── templates/        # K8s manifest blueprints (HPA, StatefulSet, Secrets, ConfigMaps)
-│
-├── monitoring/               # Observability structures
-│   ├── prometheus/
-│   │   └── prometheus-values.yaml
-│   └── grafana/
-│       ├── grafana-values.yaml
-│       └── dashboards/
-│           └── clonecloud-dashboard.json # Grafana visual monitoring JSON
-│
-└── Jenkinsfile               # Declarative DevSecOps Jenkins pipeline script
+| Category | Technologies |
+|-----------|-------------|
+| Source Control | GitHub |
+| CI/CD | Jenkins |
+| Containerization | Docker |
+| Orchestration | Kubernetes |
+| Package Manager | Helm |
+| Security | Trivy, npm audit |
+| Monitoring | Prometheus |
+| Visualization | Grafana |
+| Backend | Node.js, Express.js |
+| Frontend | React.js, Vite |
+| Database | MongoDB |
+
+---
+
+## ✨ Key Features
+
+- 🔄 Automated CI/CD Pipeline using Jenkins
+- 🛡️ Security Scanning with Trivy & npm audit
+- 🐳 Dockerized Microservices
+- ☸️ Kubernetes Deployment with Helm
+- 📊 Real-time Monitoring using Prometheus
+- 📈 Grafana Dashboards & Analytics
+- 🔥 Frontend & Backend Crash Simulation
+- ♻️ Kubernetes Self-Healing & Auto Recovery
+- 🚀 High Availability & Scalability
+
+---
+
+## 📸 Screenshots
+
+### Jenkins Pipeline
+![Jenkins](images/jenkins-pipeline.png)
+
+### Prometheus Monitoring
+![Prometheus](images/prometheus-dashboard.png)
+
+### Grafana Dashboard
+![Grafana](images/grafana-dashboard.png)
+
+### Kubernetes Pods
+![Pods](images/k8s-pods.png)
+
+### Self-Healing Demonstration
+![Self Healing](images/self-healing-demo.png)
+
+---
+
+## 🔄 DevSecOps Workflow
+
+```mermaid
+flowchart LR
+
+A[Developer] --> B[GitHub Repository]
+
+B --> C[Jenkins Pipeline]
+
+C --> D[npm audit]
+
+C --> E[Trivy Scan]
+
+D --> F[Docker Build]
+
+E --> F
+
+F --> G[Helm Deployment]
+
+G --> H[Kubernetes Cluster]
+
+H --> I[Frontend Pod]
+
+H --> J[Backend Pod]
+
+I --> K[Prometheus]
+
+J --> K
+
+K --> L[Grafana Dashboard]
 ```
 
 ---
 
-## 3. Quick Start (Local Development)
+## 🛡️ Security Integration
 
-### Prerequisites
-- Node.js (v18 or newer)
-- MongoDB instance running locally (port `27017`) or Docker installed.
+✔ npm audit vulnerability detection
 
-### 3.1 Start Local MongoDB (Using Docker)
-If you don't have MongoDB installed locally, launch it with Docker:
+✔ Trivy image scanning
+
+✔ Shift-Left Security
+
+✔ Secure deployment validation
+
+✔ Automated security reports
+
+---
+
+## 🔥 Self-Healing Demonstration
+
+### Simulate Backend Failure
+
 ```bash
-docker run -d --name clonecloud-mongo -p 27017:27017 mongo:6.0
+kubectl delete pod <backend-pod-name> -n clonecloud-main
 ```
 
-### 3.2 Backend Service Setup
-1. Navigate to the backend directory:
-   ```bash
-   cd backend
-   ```
-2. Install npm dependencies:
-   ```bash
-   npm install
-   ```
-3. Start the Express REST API in development mode:
-   ```bash
-   npm run dev
-   ```
-   *The backend will boot on port `5000` (metrics exposed on `http://localhost:5000/metrics` and health on `http://localhost:5000/health`).*
+### Watch Kubernetes Recovery
 
-### 3.3 Frontend Service Setup
-1. Navigate to the frontend directory:
-   ```bash
-   cd ../frontend
-   ```
-2. Install npm dependencies:
-   ```bash
-   npm install
-   ```
-3. Boot up the Vite web server:
-   ```bash
-   npm run dev
-   ```
-   *Access the TaskFlow dashboard at `http://localhost:3000`.*
+```bash
+kubectl get pods -w
+```
+
+Result:
+
+✅ Failed Pod Deleted
+
+✅ New Pod Created Automatically
+
+✅ Service Restored Without Downtime
 
 ---
 
-## 4. Containerizing Services (Docker)
+## 👨‍💻 Team Members
 
-To manually package the microservices into secure, multi-stage containers:
-
-### Build Images
-```bash
-# Build Node backend container
-docker build -t clonecloud/backend:latest ./backend
-
-# Build Nginx-served static React frontend container
-docker build -t clonecloud/frontend:latest ./frontend
-```
-
-### Run Containers Manually
-```bash
-# Start backend container targeting the MongoDB instance
-docker run -d --name clonecloud-backend -p 5000:5000 -e MONGO_URI="mongodb://your-ip:27017/clonecloud" clonecloud/backend:latest
-
-# Start frontend container
-docker run -d --name clonecloud-frontend -p 3000:80 clonecloud/frontend:latest
-```
+- Shubham Verma
+- Abhishek Sutar
+- Madhura Patil
+- Bhumika Nagarali
 
 ---
 
-## 5. Kubernetes Deployment (Using Helm)
+## ⭐ Support
 
-Make sure you have an active Kubernetes cluster (`minikube`, `k3s`, or `microk8s`) and the `kubectl` and `helm` CLI commands configured.
-
-### 5.1 Manual Deployment Flow
-1. Create the dedicated namespace:
-   ```bash
-   kubectl create namespace clonecloud-main
-   ```
-2. Install the Helm Chart release:
-   ```bash
-   helm install clonecloud ./helm/clonecloud -n clonecloud-main
-   ```
-3. Check deployment status:
-   ```bash
-   kubectl get all -n clonecloud-main
-   ```
-
-### 5.2 Common Troubleshooting: ImagePullBackOff
-If you get an `ImagePullBackOff` error on local single-node clusters, import the built images manually into the container runtime.
-- **For K3s (containerd):**
-  ```bash
-  docker save clonecloud/backend:latest | sudo k3s ctr images import -
-  docker save clonecloud/frontend:latest | sudo k3s ctr images import -
-  ```
-- **For Minikube:**
-  ```bash
-  minikube image load clonecloud/backend:latest
-  minikube image load clonecloud/frontend:latest
-  ```
-
----
-
-## 6. Observability (Prometheus & Grafana)
-
-To scrape application statistics and load:
-
-### 6.1 Install Prometheus
-```bash
-helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
-helm repo update
-helm install prometheus prometheus-community/prometheus \
-    -f ./monitoring/prometheus/prometheus-values.yaml \
-    -n clonecloud-main
-```
-
-### 6.2 Install Grafana
-```bash
-helm repo add grafana https://grafana.github.io/helm-charts
-helm repo update
-helm install grafana grafana/grafana \
-    -f ./monitoring/grafana/grafana-values.yaml \
-    -n clonecloud-main
-```
-
-### 6.3 Import CloneCloud Dashboard
-1. Fetch the admin password from Grafana (or default `admin` as configured in `grafana-values.yaml`):
-   ```bash
-   kubectl get secret --namespace clonecloud-main grafana -o jsonpath="{.data.admin-password}" | base64 --decode
-   ```
-2. Port-forward Grafana:
-   ```bash
-   kubectl port-forward service/grafana 3001:80 -n clonecloud-main
-   ```
-3. Navigate to `http://localhost:3001` and log in with user: `admin`.
-4. Create/Import a new dashboard using the JSON model provided in `./monitoring/grafana/dashboards/clonecloud-dashboard.json`.
-
----
-
-## 7. Self-Healing Demonstration
-
-To verify Kubernetes self-healing reliability:
-1. Identify the backend pods:
-   ```bash
-   kubectl get pods -n clonecloud-main -l component=backend
-   ```
-2. Delete one of the active backend pods:
-   ```bash
-   kubectl delete pod <pod-name> -n clonecloud-main
-   ```
-3. Quickly watch pod status transitions:
-   ```bash
-   kubectl get pods -n clonecloud-main -l component=backend -w
-   ```
-   *Kubernetes automatically detects the missing pod count, spins up a new pod in `Pending` state, pulls the container image, checks its readiness status, and adds it back to the active traffic pool without downtime.*
+If you found this project useful, please consider giving it a star ⭐
